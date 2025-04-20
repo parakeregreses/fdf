@@ -1,10 +1,10 @@
 #include "fdf.h"
 #include <stdio.h>
 
-void	ft_draw_grid(t_coordinate point1, t_coordinate point2)
+void	ft_draw_grid(t_coordinate2d point1, t_coordinate2d point2)
 {
-	t_coordinate	i;
-	t_coordinate	window;
+	t_coordinate2d	i;
+	t_coordinate2d	window;
 	double			factor;
 	void			*mlx_id;
 
@@ -36,18 +36,4 @@ void	ft_draw_grid(t_coordinate point1, t_coordinate point2)
 	printf("%f, %f\n", i.x, i.y);
 	mlx_loop(mlx_id);
 	mlx_terminate(mlx_id);
-}
-
-int	main(void)
-{
-	t_coordinate point1;
-	t_coordinate point2;
-
-	point1.x = 20;
-	point1.y = 20;
-
-	point2.x = 40;
-	point2.y = 80;
-
-	ft_draw_grid(point1, point2);
 }

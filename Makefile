@@ -1,5 +1,7 @@
-SRCS = ft_draw_grid.c\
-ft_window_size.c
+SRCS = ft_window_size.c\
+ft_rectangle.c\
+ft_initwindow.c\
+ft_image.c\
 
 OBJS = $(SRCS:.c=.o)
 
