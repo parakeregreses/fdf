@@ -4,6 +4,7 @@ ft_initwindow.c\
 ft_image.c\
 ft_whitepixel.c\
 ft_drawline.c\
+ft_drawrectangle.c\
 
 OBJS = $(SRCS:.c=.o)
 

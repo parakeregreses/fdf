@@ -29,10 +29,11 @@ typedef struct s_window
 }					t_window;
 
 t_coordinate2d	ft_window_size(t_coordinate2d bottom_right);
-void			*ft_initwindow(t_coordinate2d rec);
+t_window		ft_initwindow(t_coordinate2d rec);
 void			*ft_rectangle(t_coordinate2d rec);
-void			ft_image(t_window window);
+mlx_image_t*	ft_image(t_window window);
 void			ft_whitepixel(mlx_image_t* img, t_coordinate2d position, double length);
 void			ft_drawline(mlx_image_t* img, t_coordinate2d point1, t_coordinate2d point2, double length);
+void			ft_drawrectangle(t_coordinate2d rec, t_window window, mlx_image_t* img);
 
 #endif

@@ -1,7 +1,7 @@
 #include "fdf.h"
 #include <stdio.h>
 
-void	*ft_initwindow(t_coordinate2d rec)
+t_window	ft_initwindow(t_coordinate2d rec)
 {
 	t_window	window;
 
@@ -10,8 +10,7 @@ void	*ft_initwindow(t_coordinate2d rec)
 	if (window.id == NULL)
 	{
 		ft_printf("id = NULL\n");
-		return(NULL);
+		exit(1);
 	}
-	ft_image(window);
-	return (window.id);
+	return (window);
 }
