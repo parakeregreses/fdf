@@ -1,17 +1,20 @@
 #include "fdf.h"
 
-void	ft_rectangle(t_coordinate2d rec)
+void	*ft_rectangle(t_coordinate2d rec)
 {
-	void	*mlx_id;
+	t_window	window;
 
-	mlx_id = ft_initwindow(rec);
+	window.id = ft_initwindow(rec);
+	mlx_loop(window.id);
+	mlx_terminate(window.id);
+	return (window.id);
 }
 
 int	main(void)
 {
 	t_coordinate2d	rec;
 
-	rec.x = 11;
+	rec.x = 110;
 	rec.y = 9;
 	ft_rectangle(rec);
 }

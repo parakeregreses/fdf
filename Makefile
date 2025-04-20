@@ -2,6 +2,8 @@ SRCS = ft_window_size.c\
 ft_rectangle.c\
 ft_initwindow.c\
 ft_image.c\
+ft_whitepixel.c\
+ft_drawline.c\
 
 OBJS = $(SRCS:.c=.o)
 

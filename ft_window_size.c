@@ -6,7 +6,7 @@ t_coordinate2d	ft_window_size(t_coordinate2d bottom_right)
 	double			H;
 	double			resize;
 
-	resize = 10;
+	resize = 1;
 	H = cos(30*M_PI/180)*(bottom_right.x + bottom_right.y);
 	window_size.x = H*1.2*resize;
 	window_size.y = H*1.2*resize;

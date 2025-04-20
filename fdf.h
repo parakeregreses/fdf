@@ -9,6 +9,12 @@
 
 #  define ANGLE 30
 
+typedef struct s_list2d
+{
+	double	x;
+	double	y;
+}				t_coordinate2d;
+
 typedef struct s_list3d
 {
 	double	x;
@@ -16,15 +22,17 @@ typedef struct s_list3d
 	double	z;
 }				t_coordinate3d;
 
-typedef struct s_list2d
+typedef struct s_window
 {
-	double	x;
-	double	y;
-}				t_coordinate2d;
+	t_coordinate2d	size;
+	void			*id;
+}					t_window;
 
 t_coordinate2d	ft_window_size(t_coordinate2d bottom_right);
 void			*ft_initwindow(t_coordinate2d rec);
-void			ft_rectangle(t_coordinate2d rec);
-void			ft_image(void *mlx_id);
+void			*ft_rectangle(t_coordinate2d rec);
+void			ft_image(t_window window);
+void			ft_whitepixel(mlx_image_t* img, t_coordinate2d position, double length);
+void			ft_drawline(mlx_image_t* img, t_coordinate2d point1, t_coordinate2d point2, double length);
 
 #endif
