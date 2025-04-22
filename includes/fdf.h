@@ -1,0 +1,63 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   fdf.h                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/22 21:06:14 by jlaineb           #+#    #+#             */
+/*   Updated: 2025/04/22 22:05:32 by jlaineb          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef FDF_H
+# define FDF_H
+# include "MLX42.h"
+# include "libft.h"
+# include <math.h>
+
+# define M_PI	3.14159265358979323846
+# define BPP	sizeof(int32_t)
+
+# define ANGLE 30
+
+typedef struct s_list2d
+{
+	double	x;
+	double	y;
+}				t_2d;
+
+typedef struct s_list3d
+{
+	double	x;
+	double	y;
+	double	z;
+}				t_coordinate3d;
+
+typedef struct s_window
+{
+	t_2d	size;
+	void	*id;
+}			t_window;
+
+typedef struct s_info
+{
+	t_window	window;
+	mlx_image_t	*img;
+}				t_info;
+
+t_2d		ft_rectangledimension(char *file);
+t_2d		ft_windowsize(t_2d bottom_right);
+t_window	ft_initwindow(t_2d rec);
+t_info		ft_rectangle(t_2d rec);
+mlx_image_t	*ft_image(t_window window);
+void		ft_whitepixel(mlx_image_t *img, t_2d position, double length);
+void		ft_drawline(mlx_image_t *img, t_2d p1, t_2d p2, double len);
+void		ft_drawlineclr(mlx_image_t *img, t_2d point1, t_2d point2, double length, unsigned int clr);
+void		ft_reversepoints(t_2d *point1, t_2d *point2);
+void		ft_colorpixel(mlx_image_t *i, t_2d p, double l, unsigned int c);
+t_2d		ft_drawrectangle(t_2d rec, t_window window, mlx_image_t *img);
+int			ft_parse(int argc, char **argv);
+t_info		ft_createwindowimage(t_2d rec);
+
+#endif

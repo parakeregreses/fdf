@@ -1,18 +1,21 @@
-SRCS = ft_window_size.c\
+SRCS = ft_windowsize.c\
 ft_rectangle.c\
-ft_initwindow.c\
-ft_image.c\
-ft_whitepixel.c\
-ft_drawline.c\
+init/ft_initwindow.c\
+init/ft_image.c\
+drawing/ft_whitepixel.c\
+drawing/ft_colorpixel.c\
+drawing/ft_drawline.c\
+drawing/ft_drawlineclr.c\
+drawing/ft_reversepoints.c\
 ft_drawrectangle.c\
 main.c\
-ft_parse.c\
+parsing/ft_parse.c\
 ft_rectangledimension.c\
+ft_createwindowimage.c\
 
 OBJS = $(SRCS:.c=.o)
 
-INCLUDE = fdf.h\
-libft/libft.h
+INCLUDE = includes
 
 NAME = fdf
 
@@ -24,7 +27,7 @@ MAKELIB = make -C ./libft
 
 CC = cc
 
-FLAGS = -Wall -Wextra -Werror
+FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
 
 ADD =  -ldl -lglfw -pthread -lm
 
