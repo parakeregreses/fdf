@@ -5,6 +5,9 @@ ft_image.c\
 ft_whitepixel.c\
 ft_drawline.c\
 ft_drawrectangle.c\
+main.c\
+ft_parse.c\
+ft_rectangledimension.c\
 
 OBJS = $(SRCS:.c=.o)
 
