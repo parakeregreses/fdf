@@ -12,13 +12,13 @@
 
 #include "fdf.h"
 
-t_info	ft_createwindowimage(t_2d rec)
+t_info	ft_createwindowimage(void)
 {
 	t_window	window;
 	mlx_image_t	*img;
 	t_info		info;
 
-	window = ft_initwindow(rec);
+	window = ft_initwindow();
 	img = ft_image(window);
 	info.window = window;
 	info.img = img;

@@ -1,5 +1,4 @@
-SRCS = ft_windowsize.c\
-ft_rectangle.c\
+SRCS = ft_rectangle.c\
 init/ft_initwindow.c\
 init/ft_image.c\
 drawing/ft_whitepixel.c\
@@ -8,10 +7,13 @@ drawing/ft_drawline.c\
 drawing/ft_drawlineclr.c\
 drawing/ft_reversepoints.c\
 ft_drawrectangle.c\
-main.c\
 parsing/ft_parse.c\
 ft_rectangledimension.c\
 ft_createwindowimage.c\
+ft_firstline.c\
+ft_extractzline1.c\
+resize.c\
+main.c\
 
 OBJS = $(SRCS:.c=.o)
 
@@ -44,10 +46,14 @@ $(LIBRARY) :
 
 clean : 
 	rm -rf $(OBJS)
+
+cleanlib :
 	$(MAKELIB) clean
 
 fclean : clean
 	rm -rf $(NAME)
+
+fcleanlib :
 	$(MAKELIB) fclean
 
 re : fclean all

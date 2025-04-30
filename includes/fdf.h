@@ -15,6 +15,7 @@
 # include "MLX42.h"
 # include "libft.h"
 # include <math.h>
+# include <stdio.h>
 
 # define M_PI	3.14159265358979323846
 # define BPP	sizeof(int32_t)
@@ -29,10 +30,11 @@ typedef struct s_list2d
 
 typedef struct s_list3d
 {
-	double	x;
-	double	y;
-	double	z;
-}				t_coordinate3d;
+	double			x;
+	double			y;
+	double			z;
+	unsigned int	clr;
+}					t_3d;
 
 typedef struct s_window
 {
@@ -46,9 +48,18 @@ typedef struct s_info
 	mlx_image_t	*img;
 }				t_info;
 
+enum e_booleen
+{
+	FALSE=0,
+	TRUE=1
+};
+
+# define WINDOWX 2000
+# define WINDOWY 1000
+
 t_2d		ft_rectangledimension(char *file);
-t_2d		ft_windowsize(t_2d bottom_right);
-t_window	ft_initwindow(t_2d rec);
+// t_2d		ft_windowsize(t_2d bottom_right);
+t_window	ft_initwindow(void);
 t_info		ft_rectangle(t_2d rec);
 mlx_image_t	*ft_image(t_window window);
 void		ft_whitepixel(mlx_image_t *img, t_2d position, double length);
@@ -58,6 +69,9 @@ void		ft_reversepoints(t_2d *point1, t_2d *point2);
 void		ft_colorpixel(mlx_image_t *i, t_2d p, double l, unsigned int c);
 t_2d		ft_drawrectangle(t_2d rec, t_window window, mlx_image_t *img);
 int			ft_parse(int argc, char **argv);
-t_info		ft_createwindowimage(t_2d rec);
+t_info		ft_createwindowimage(void);
+void		ft_firstline(t_info info, char *pathname, t_2d point_a, t_2d rec);
+int			*ft_extractzline1(char *pathname, double len);
+t_2d		resize(t_2d point, double factor);
 
 #endif

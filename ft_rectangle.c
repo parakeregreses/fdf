@@ -18,7 +18,7 @@ t_info	ft_rectangle(t_2d rec)
 	mlx_image_t	*img;
 	t_info		info;
 
-	window = ft_initwindow(rec);
+	window = ft_initwindow();
 	img = ft_image(window);
 	ft_drawrectangle(rec, window, img);
 	mlx_loop(window.id);

@@ -12,48 +12,58 @@
 
 #include "fdf.h"
 
-t_2d	ft_point_a(t_2d point_a, t_2d rec)
+t_2d	ft_pointa(t_2d rec)
 {
-	point_a.x = 0;
-	point_a.y = sin(30 * M_PI / 180) * rec.x;
-	return (point_a);
+	t_2d	pointa;
+
+	pointa.x = 0;
+	pointa.y = sin(30 * M_PI / 180) * rec.x;
+	return (pointa);
 }
 
-t_2d	ft_point_b(t_2d point_b, t_2d rec)
+t_2d	ft_pointb(t_2d rec)
 {
-	point_b.x = cos(30 * M_PI / 180) * rec.x;
-	point_b.y = 0;
-	return (point_b);
+	t_2d	pointb;
+
+	pointb.x = cos(30 * M_PI / 180) * rec.x;
+	pointb.y = 0;
+	return (pointb);
 }
 
-t_2d	ft_point_c(t_2d point_c, t_2d rec)
+t_2d	ft_pointc(t_2d rec)
 {
-	point_c.x = cos(30 * M_PI / 180) * rec.x + cos(30 * M_PI / 180) * rec.y;
-	point_c.y = sin(30 * M_PI / 180) * rec.y;
-	return (point_c);
+	t_2d	pointc;
+
+	pointc.x = cos(30 * M_PI / 180) * rec.x + cos(30 * M_PI / 180) * rec.y;
+	pointc.y = sin(30 * M_PI / 180) * rec.y;
+	return (pointc);
 }
 
-t_2d	ft_point_d(t_2d point_d, t_2d rec)
+t_2d	ft_pointd(t_2d rec)
 {
-	point_d.x = cos(30 * M_PI / 180) * rec.y;
-	point_d.y = sin(30 * M_PI / 180) * rec.x + sin(30 * M_PI / 180) * rec.y;
-	return (point_d);
+	t_2d	pointd;
+	
+	pointd.x = cos(30 * M_PI / 180) * rec.y;
+	pointd.y = sin(30 * M_PI / 180) * rec.x + sin(30 * M_PI / 180) * rec.y;
+	return (pointd);
 }
 
 t_2d	ft_drawrectangle(t_2d rec, t_window window, mlx_image_t *img)
 {
-	t_2d	point_a;
-	t_2d	point_b;
-	t_2d	point_c;
-	t_2d	point_d;
+	t_2d	pointa;
+	t_2d	pointb;
+	t_2d	pointc;
+	t_2d	pointd;
+	double	factor;
 
-	point_a = ft_point_a(point_a, rec);
-	point_b = ft_point_b(point_b, rec);
-	point_c = ft_point_c(point_c, rec);
-	point_d = ft_point_d(point_d, rec);
-	ft_drawlineclr(img, point_a, point_b, window.size.x, 0xffcccc33);
-	ft_drawlineclr(img, point_b, point_c, window.size.x, 0xffcccc33);
-	ft_drawlineclr(img, point_c, point_d, window.size.x, 0xffcccc33);
-	ft_drawlineclr(img, point_d, point_a, window.size.x, 0xffcccc33);
-	return (point_a);
+	factor = 5;
+	pointa = ft_pointa(rec);
+	pointb = ft_pointb(rec);
+	pointc = ft_pointc(rec);
+	pointd = ft_pointd(rec);
+	ft_drawlineclr(img, resize(pointa, factor), resize(pointb, factor), window.size.x, 0xffcccc33);
+	ft_drawlineclr(img, resize(pointb, factor), resize(pointc, factor), window.size.x, 0xffcccc33);
+	ft_drawlineclr(img, resize(pointc, factor), resize(pointd, factor), window.size.x, 0xffcccc33);
+	ft_drawlineclr(img, resize(pointd, factor), resize(pointa, factor), window.size.x, 0xffcccc33);
+	return (pointa);
 }

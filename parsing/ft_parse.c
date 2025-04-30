@@ -20,13 +20,13 @@ int	ft_parse(int argc, char **argv)
 	if (argc != 2)
 	{
 		ft_printf("Only one argument is required : file.fdf\n");
-		return (0);
+		return (FALSE);
 	}
 	map = argv[1];
 	if (ft_strcmp((map + ft_strlen(map) - 4), ".fdf") != 0)
 	{
 		ft_printf("required filetype : .fdf\n");
-		return (0);
+		return (FALSE);
 	}
-	return (1);
+	return (TRUE);
 }

@@ -12,11 +12,12 @@
 
 #include "fdf.h"
 
-t_window	ft_initwindow(t_2d rec)
+t_window	ft_initwindow(void)
 {
 	t_window	window;
 
-	window.size = ft_windowsize(rec);
+	window.size.x = WINDOWX;
+	window.size.y = WINDOWY;
 	window.id = mlx_init(window.size.x, window.size.y, "window1", true);
 	if (window.id == NULL)
 	{

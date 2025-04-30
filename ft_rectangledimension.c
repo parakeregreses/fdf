@@ -35,12 +35,13 @@ t_2d	ft_rectangledimension(char *file)
 	fd = open(file, O_RDONLY);
 	i = 0;
 	line = get_next_line(fd);
-	rec.x = ft_xdimension(line) * 50;
+	rec.x = ft_xdimension(line);
 	while (line != NULL)
 	{
 		line = get_next_line(fd);
 		i++;
 	}
-	rec.y = i * 50;
+	rec.y = i;
+	printf("%f, %f\n", rec.x, rec.y);
 	return (rec);
 }

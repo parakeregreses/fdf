@@ -28,4 +28,27 @@ void	ft_drawline(mlx_image_t *img, t_2d point1, t_2d point2, double length)
 		point.y = point.y + factor;
 		ft_whitepixel(img, point, length);
 	}
+	// while (point.y < point2.y)
+	// {
+	// 	point.y = point.y + 1;
+	// 	point.x = point.x + factor;
+	// 	ft_whitepixel(img, point, length);
+	// }
 }
+
+// int main(void)
+// {
+// 	t_info	info;
+// 	t_2d	point1;
+// 	t_2d	point2;
+
+// 	point1.x = 0;
+// 	point1.y = 0;
+
+// 	point2.x = 200;
+// 	point2.y = 200;
+// 	info = ft_createwindowimage();
+// 	ft_drawline(info.img, point1, point2, WINDOWY);
+// 	mlx_loop(info.window.id);
+// 	mlx_terminate(info.window.id);
+// }

@@ -12,7 +12,7 @@
 
 #include "fdf.h"
 
-int	*ft_extractzline1(char *pathname)
+int	*ft_extractzline1(char *pathname, double len)
 {
 	int		fd;
 	char	*firstline;
@@ -23,6 +23,7 @@ int	*ft_extractzline1(char *pathname)
 	fd = open(pathname, O_RDONLY);
 	firstline = get_next_line(fd);
 	z_datachar = ft_split(firstline, ' ');
+	z_data = malloc(sizeof(int) * len);
 	i = 0;
 	while (z_datachar[i] != NULL)
 	{

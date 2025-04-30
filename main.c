@@ -16,14 +16,18 @@
 int	main(int argc, char **argv)
 {
 	t_2d	rec;
-	t_info		info;
+	t_info	info;
 	t_2d	pointa;
+	// t_3d	*data;
 	
-	ft_parse(argc, argv);
+	if (ft_parse(argc, argv)== FALSE)
+		return (0);
 	rec = ft_rectangledimension(argv[1]);
-	info = ft_createwindowimage(rec);
-	point_a = ft_drawrectangle(rec, info.window, info.img);
-	// ft_firstline(info, argv[1], point_a);
+	// data = extract_data(argv[1]);
+	printf("%f, %f\n", rec.x, rec.y);
+	info = ft_createwindowimage();
+	pointa = ft_drawrectangle(rec, info.window, info.img);
+	ft_firstline(info, argv[1], pointa, rec);
 	mlx_loop(info.window.id);
 	mlx_terminate(info.window.id);
 }
