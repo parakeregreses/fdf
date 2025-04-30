@@ -13,6 +13,7 @@ ft_createwindowimage.c\
 ft_firstline.c\
 ft_extractzline1.c\
 resize.c\
+extract_data.c\
 main.c\
 
 OBJS = $(SRCS:.c=.o)

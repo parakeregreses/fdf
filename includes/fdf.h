@@ -73,5 +73,6 @@ t_info		ft_createwindowimage(void);
 void		ft_firstline(t_info info, char *pathname, t_2d point_a, t_2d rec);
 int			*ft_extractzline1(char *pathname, double len);
 t_2d		resize(t_2d point, double factor);
+t_3d		*extract_data(char *file, t_2d rec);
 
 #endif

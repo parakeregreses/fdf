@@ -54,13 +54,15 @@ t_2d	ft_drawrectangle(t_2d rec, t_window window, mlx_image_t *img)
 	t_2d	pointb;
 	t_2d	pointc;
 	t_2d	pointd;
+	t_2d	pointa2;
 	double	factor;
 
-	factor = 5;
+	factor = 1;
 	pointa = ft_pointa(rec);
 	pointb = ft_pointb(rec);
 	pointc = ft_pointc(rec);
 	pointd = ft_pointd(rec);
+	pointa2 = resize(pointa, factor);
 	ft_drawlineclr(img, resize(pointa, factor), resize(pointb, factor), window.size.x, 0xffcccc33);
 	ft_drawlineclr(img, resize(pointb, factor), resize(pointc, factor), window.size.x, 0xffcccc33);
 	ft_drawlineclr(img, resize(pointc, factor), resize(pointd, factor), window.size.x, 0xffcccc33);
