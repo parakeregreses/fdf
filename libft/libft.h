@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/21 15:45:25 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/04/30 23:26:33 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <unistd.h>
 # include <fcntl.h>
 # include <stdarg.h>
+# include "get_next_line.h"
 
 typedef struct s_list
 {

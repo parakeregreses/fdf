@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 21:06:14 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/22 22:05:32 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/01 00:02:01 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,6 @@ t_info		ft_createwindowimage(void);
 void		ft_firstline(t_info info, char *pathname, t_2d point_a, t_2d rec);
 int			*ft_extractzline1(char *pathname, double len);
 t_2d		resize(t_2d point, double factor);
-t_3d		*extract_data(char *file, t_2d rec);
+t_3d		*extract_data(char *file, t_2d rec, t_3d *data);
 
 #endif

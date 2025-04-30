@@ -10,8 +10,6 @@ ft_drawrectangle.c\
 parsing/ft_parse.c\
 ft_rectangledimension.c\
 ft_createwindowimage.c\
-ft_firstline.c\
-ft_extractzline1.c\
 resize.c\
 extract_data.c\
 main.c\

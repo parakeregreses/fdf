@@ -1,5 +1,4 @@
-#include "get_next_line.h"
-#include <stdio.h>
+#include "libft.h"
 
 char	*ft_fill_new_buffer(size_t len, char *str, char *buffer)
 {
