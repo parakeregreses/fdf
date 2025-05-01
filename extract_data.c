@@ -18,24 +18,21 @@ void	extractdataline(char *line, double y, t_3d **data, double xmax)
 	ft_free_tab((void *)tab);
 }
 
-t_3d	*extract_data(char *file, t_2d rec, t_3d *data)
+t_3d	*extract_data(char *file, t_2d rec)
 {
 	int		fd;
 	double	y;
 	char	*line;
+	t_3d	*data;
 
+	data = malloc(sizeof(t_3d) * rec.x * rec.y);
 	fd = open(file, O_RDONLY);
 	line = get_next_line(fd);
 	y = 0;
-	// extractdataline(line, y, &data);
-	// int i;
-	// i = 0;
 	while (line != NULL)
 	{
-		// printf("%s\n", line);
 		extractdataline(line, y, &data, rec.x);
-		// while (i < (int)y*rec.x)
-		// 	printf("%f\n", data[(int)i++].z);	
+		free(line);
 		line = get_next_line(fd);
 		y++;
 	}

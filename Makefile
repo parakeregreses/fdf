@@ -13,6 +13,9 @@ ft_createwindowimage.c\
 resize.c\
 extract_data.c\
 main.c\
+projection.c\
+free_pos.c\
+printfdf.c\
 
 OBJS = $(SRCS:.c=.o)
 

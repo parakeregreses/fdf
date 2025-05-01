@@ -54,8 +54,8 @@ enum e_booleen
 	TRUE=1
 };
 
-# define WINDOWX 2000
-# define WINDOWY 1000
+# define WINDOWX 3000
+# define WINDOWY 2000
 
 t_2d		ft_rectangledimension(char *file);
 // t_2d		ft_windowsize(t_2d bottom_right);
@@ -73,6 +73,8 @@ t_info		ft_createwindowimage(void);
 void		ft_firstline(t_info info, char *pathname, t_2d point_a, t_2d rec);
 int			*ft_extractzline1(char *pathname, double len);
 t_2d		resize(t_2d point, double factor);
-t_3d		*extract_data(char *file, t_2d rec, t_3d *data);
-
+t_3d		*extract_data(char *file, t_2d rec);
+t_2d		**projection(t_3d *data, t_2d max);
+void		free_pos(t_2d **pos, t_2d max);
+void		printfdf(t_2d **pos, t_2d max);
 #endif

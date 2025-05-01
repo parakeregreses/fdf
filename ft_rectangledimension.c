@@ -38,6 +38,7 @@ t_2d	ft_rectangledimension(char *file)
 	rec.x = ft_xdimension(line);
 	while (line != NULL)
 	{
+		free(line);
 		line = get_next_line(fd);
 		i++;
 	}
