@@ -20,7 +20,7 @@
 # define M_PI	3.14159265358979323846
 # define BPP	sizeof(int32_t)
 
-# define ANGLE 30
+# define ANGLE 40
 
 typedef struct s_list2d
 {

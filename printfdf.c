@@ -8,8 +8,9 @@ void	printfdf(t_2d **pos, t_2d max)
 	double	factor;
 
 	info = ft_createwindowimage();
-	factor = 50;
+	factor = 1;
 	y = 0;
+	printf("letsgo\n");
 	while (y < (int)max.y)
 	{
 		x = 1;
@@ -20,16 +21,16 @@ void	printfdf(t_2d **pos, t_2d max)
 		}
 		y++;
 	}
-	y = 0;
-	while (y < (int)max.y)
+	x = 0;
+	while (x < (int)max.x)
 	{
 		y = 1;
 		while (y < (int)max.y)
 		{
-			ft_drawlineclr(info.img, resize(pos[y-1][y], factor), resize(pos[y][y], factor), WINDOWX, 0xffcccc33);
+			ft_drawlineclr(info.img, resize(pos[x][y-1], factor), resize(pos[x][y], factor), WINDOWX, 0xffcccc33);
 			y++;
 		}
-		y++;
+		x++;
 	}
 	mlx_loop(info.window.id);
 	mlx_terminate(info.window.id);

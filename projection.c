@@ -25,20 +25,24 @@ double	posy(t_3d pos0, t_2d max)
 	double	rad;
 
 	rad = ANGLE * M_PI / 180;
-	return ((sin(rad)) * max.x + sin(rad) * cos(rad) * (pos0.y - pos0.x) + cos(rad) * pos0.z);
+	return ((sin(rad)) * max.x + sin(rad) * cos(rad) * (pos0.y - pos0.x) - cos(rad) * (pos0.z));
 }
 
 t_2d	**fill_pos(t_3d *data, t_2d max, t_2d **pos)
 {
 	int	i;
+	int	resize;
 
+	resize = 50;
 	i = 0;
 	while (i < max.x * max.y)
 	{
-		pos[(int)data[i].x][(int)data[i].y].x = posx(data[i]);
-		pos[(int)data[i].x][(int)data[i].y].y = posy(data[i], max);
+		printf("%d\n", i);
+		pos[(int)data[i].x/resize][(int)data[i].y/resize].x = posx(data[i]);
+		pos[(int)data[i].x/resize][(int)data[i].y/resize].y = posy(data[i], max);
 		i++;
 	}
+	printf("calcpos\n");
 	return (pos);
 }
 

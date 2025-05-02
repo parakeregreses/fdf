@@ -4,14 +4,16 @@ void	extractdataline(char *line, double y, t_3d **data, double xmax)
 {
 	char	**tab;
 	double	x;
+	double	resize;
 
 	tab = ft_split(line, ' ');
 	x = 0;
+	resize = 50;
 	while (tab[(int)x] != NULL)
 	{
-		((*data)[(int)(x + y*xmax)]).x = x;
-		((*data)[(int)(x + y*xmax)]).y = y;
-		(*data)[(int)(x + y*xmax)].z = (double)ft_atoi(tab[(int)x]);
+		((*data)[(int)(x + y*xmax)]).x = x * resize;
+		((*data)[(int)(x + y*xmax)]).y = y * resize;
+		(*data)[(int)(x + y*xmax)].z = (double)ft_atoi(tab[(int)x]) * resize/10;
 		// printf("%f, %f\n", (x + y*xmax), ((*data)[(int)(x + y*xmax)]).z);
 		x++;
 	}

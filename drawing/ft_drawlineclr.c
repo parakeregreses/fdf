@@ -16,7 +16,14 @@ void	ft_drawlineclr(mlx_image_t *img, t_2d point1, t_2d point2, double length, u
 {
 	t_2d			point;
 	double			factor;
+	t_2d	shift;
 
+	shift.x = 100;
+	shift.y = 500;
+	point1.x = point1.x + shift.x;
+	point1.y = point1.y + shift.y;
+	point2.x = point2.x + shift.x;
+	point2.y = point2.y + shift.y;
 	if (point1.x > point2.x)
 		ft_reversepoints(&point1, &point2);
 	point.x = point1.x;
@@ -26,6 +33,7 @@ void	ft_drawlineclr(mlx_image_t *img, t_2d point1, t_2d point2, double length, u
 	{
 		point.x = point.x + 1;
 		point.y = point.y + factor;
-		ft_colorpixel(img, point, length, clr);
+		if (point.x > 0 && point.y > 0)
+			ft_colorpixel(img, point, length, clr);
 	}
 }
