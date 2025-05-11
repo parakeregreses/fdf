@@ -14,8 +14,8 @@
 
 void	ft_drawlineclr(mlx_image_t *img, t_2d point1, t_2d point2, double length, unsigned int clr)
 {
-	t_2d			point;
-	double			factor;
+	t_2d	point;
+	double	factor;
 	t_2d	shift;
 
 	shift.x = 100;

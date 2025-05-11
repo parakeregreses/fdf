@@ -40,7 +40,7 @@ all : $(NAME)
 .c.o:
 	$(CC) $(FLAGS) -c $< -o $(<:.c=.o)
 
-$(NAME) : $(OBJS) $(INCLUDE) $(LIBRARY)
+$(NAME) : $(LIBRARY) $(OBJS) $(INCLUDE)
 	$(CC) $(FLAGS) $(OBJS) $(LIBRARY) -o $(NAME)
 
 $(LIBRARY) :

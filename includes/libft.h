@@ -89,5 +89,6 @@ int		ft_print_udec(unsigned int nb);
 int		ft_print_lowhex(unsigned int nb);
 int		ft_print_uphex(unsigned int nb);
 char	*get_next_line(int fd);
+char	*ft_firstword(char *str, char c);
 
 #endif

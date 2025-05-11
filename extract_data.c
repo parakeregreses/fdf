@@ -5,6 +5,7 @@ void	extractdataline(char *line, double y, t_3d **data, double xmax)
 	char	**tab;
 	double	x;
 	double	resize;
+	char	*zdata;
 
 	tab = ft_split(line, ' ');
 	x = 0;
@@ -13,7 +14,18 @@ void	extractdataline(char *line, double y, t_3d **data, double xmax)
 	{
 		((*data)[(int)(x + y*xmax)]).x = x * resize;
 		((*data)[(int)(x + y*xmax)]).y = y * resize;
-		(*data)[(int)(x + y*xmax)].z = (double)ft_atoi(tab[(int)x]) * resize/10;
+		if (ft_charinstr(tab[(int)x], ',') == TRUE)
+		{
+			zdata = ft_firstword(tab[(int)x], ',');
+			(*data)[(int)(x + y*xmax)].z = (double)ft_atoi(zdata) * resize/10;
+			(*data)[(int)(x + y*xmax)].clr = atoi(ft_strchr(tab[(int)x], ',') + 1);
+			free(zdata);
+		}
+		else
+		{
+			(*data)[(int)(x + y*xmax)].z = (double)ft_atoi(tab[(int)x]) * resize/10;
+			(*data)[(int)(x + y*xmax)].clr = 0xffffffff;
+		}
 		// printf("%f, %f\n", (x + y*xmax), ((*data)[(int)(x + y*xmax)]).z);
 		x++;
 	}

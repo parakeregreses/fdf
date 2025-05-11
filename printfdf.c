@@ -16,6 +16,7 @@ void	printfdf(t_2d **pos, t_2d max)
 		x = 1;
 		while (x < (int)max.x)
 		{
+			// if (pos[x-1][y].clr == pos[x][y].clr)
 			ft_drawlineclr(info.img, resize(pos[x-1][y], factor), resize(pos[x][y], factor), WINDOWX, 0xffcccc33);
 			x++;
 		}
