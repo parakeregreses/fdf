@@ -1,6 +1,6 @@
 #include "fdf.h"
 
-void	printfdf(t_2d **pos, t_2d max)
+void	printfdf(t_2dclr **pos, t_2d max)
 {
 	t_info	info;
 	int		x;
@@ -17,6 +17,7 @@ void	printfdf(t_2d **pos, t_2d max)
 		while (x < (int)max.x)
 		{
 			// if (pos[x-1][y].clr == pos[x][y].clr)
+			printf("clr = %u\n", (pos[x-1][y]).clr);
 			ft_drawlineclr(info.img, resize(pos[x-1][y], factor), resize(pos[x][y], factor), WINDOWX, 0xffcccc33);
 			x++;
 		}

@@ -1,6 +1,6 @@
 #include "fdf.h"
 
-t_2d	resize(t_2d point, double factor)
+t_2dclr	resize(t_2dclr point, double factor)
 {
 	point.x = point.x*factor;
 	point.y = point.y*factor;

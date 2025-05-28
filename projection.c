@@ -1,14 +1,14 @@
 #include "fdf.h"
 
-t_2d	**alloc_pos(t_2d max)
+t_2dclr	**alloc_pos(t_2d max)
 {
-	t_2d	**pos;
+	t_2dclr	**pos;
 	int		i;
 
-	pos = malloc(sizeof(t_2d *) * max.x);
+	pos = malloc(sizeof(t_2dclr *) * max.x);
 	i = 0;
 	while (i < (int)max.x)
-		pos[i++] = malloc(sizeof(t_2d) * max.y);
+		pos[i++] = malloc(sizeof(t_2dclr) * max.y);
 	return (pos);
 }
 
@@ -28,7 +28,7 @@ double	posy(t_3d pos0, t_2d max)
 	return ((sin(rad)) * max.x + sin(rad) * cos(rad) * (pos0.y - pos0.x) - cos(rad) * (pos0.z));
 }
 
-t_2d	**fill_pos(t_3d *data, t_2d max, t_2d **pos)
+t_2dclr	**fill_pos(t_3d *data, t_2d max, t_2dclr **pos)
 {
 	int	i;
 	int	resize;
@@ -37,18 +37,16 @@ t_2d	**fill_pos(t_3d *data, t_2d max, t_2d **pos)
 	i = 0;
 	while (i < max.x * max.y)
 	{
-		printf("%d\n", i);
 		pos[(int)data[i].x/resize][(int)data[i].y/resize].x = posx(data[i]);
 		pos[(int)data[i].x/resize][(int)data[i].y/resize].y = posy(data[i], max);
 		i++;
 	}
-	printf("calcpos\n");
 	return (pos);
 }
 
-t_2d	**projection(t_3d *data, t_2d max)
+t_2dclr	**projection(t_3d *data, t_2d max)
 {
-	t_2d	**pos;
+	t_2dclr	**pos;
 
 	pos = alloc_pos(max);
 	pos = fill_pos(data, max, pos);

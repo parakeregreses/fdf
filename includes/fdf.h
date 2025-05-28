@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   fdf.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 21:06:14 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/05/01 00:02:01 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:40:49 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,13 @@ typedef struct s_list2d
 	double	x;
 	double	y;
 }				t_2d;
+
+typedef struct s_list2dclr
+{
+	double			x;
+	double			y;
+	unsigned int	clr;
+}					t_2dclr;
 
 typedef struct s_list3d
 {
@@ -63,18 +70,18 @@ t_window	ft_initwindow(void);
 t_info		ft_rectangle(t_2d rec);
 mlx_image_t	*ft_image(t_window window);
 void		ft_whitepixel(mlx_image_t *img, t_2d position, double length);
-void		ft_drawline(mlx_image_t *img, t_2d p1, t_2d p2, double len);
-void		ft_drawlineclr(mlx_image_t *img, t_2d point1, t_2d point2, double length, unsigned int clr);
-void		ft_reversepoints(t_2d *point1, t_2d *point2);
+void		ft_drawline(mlx_image_t *img, t_2dclr p1, t_2dclr p2, double len);
+void		ft_drawlineclr(mlx_image_t *img, t_2dclr point1, t_2dclr point2, double length, unsigned int clr);
+void		ft_reversepoints(t_2dclr *point1, t_2dclr *point2);
 void		ft_colorpixel(mlx_image_t *i, t_2d p, double l, unsigned int c);
 t_2d		ft_drawrectangle(t_2d rec, t_window window, mlx_image_t *img);
 int			ft_parse(int argc, char **argv);
 t_info		ft_createwindowimage(void);
 void		ft_firstline(t_info info, char *pathname, t_2d point_a, t_2d rec);
 int			*ft_extractzline1(char *pathname, double len);
-t_2d		resize(t_2d point, double factor);
+t_2dclr		resize(t_2dclr point, double factor);
 t_3d		*extract_data(char *file, t_2d rec);
-t_2d		**projection(t_3d *data, t_2d max);
-void		free_pos(t_2d **pos, t_2d max);
-void		printfdf(t_2d **pos, t_2d max);
+t_2dclr		**projection(t_3d *data, t_2d max);
+void		free_pos(t_2dclr **pos, t_2d max);
+void		printfdf(t_2dclr **pos, t_2d max);
 #endif

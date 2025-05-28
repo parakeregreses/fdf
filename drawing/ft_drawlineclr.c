@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_drawlineclr.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 19:32:35 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/22 21:24:15 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/28 15:37:55 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
-void	ft_drawlineclr(mlx_image_t *img, t_2d point1, t_2d point2, double length, unsigned int clr)
+void	ft_drawlineclr(mlx_image_t *img, t_2dclr point1, t_2dclr point2, double length, unsigned int clr)
 {
 	t_2d	point;
 	double	factor;
