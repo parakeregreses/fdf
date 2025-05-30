@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/21 15:03:15 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/05/28 15:33:34 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/05/30 14:59:23 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,27 +18,28 @@ int	main(int argc, char **argv)
 	t_2d	max;
 	// t_info	info;
 	t_3d	*data;
-	t_2d	**pos;
+	t_2dclr	**pos;
 	
 	if (ft_parse(argc, argv)== FALSE)
 		return (0);
 	max = ft_rectangledimension(argv[1]);
 	data = extract_data(argv[1], max);
-	int	i;
-	int j;
-	i = 0;
-	while (i < max.y)
-	{
-		j = 0;
-		while (j < max.x)
-		{
-			printf("%u, ", data[j + i*(int)max.x].clr);
-			j++;
-		}
-		printf("\n");
-		i++;
-	}
+	// int	i;
+	// int j;
+	// i = 0;
+	// while (i < max.y)
+	// {
+	// 	j = 0;
+	// 	while (j < max.x)
+	// 	{
+	// 		printf("%u, ", data[j + i*(int)max.x].clr);
+	// 		j++;
+	// 	}
+	// 	printf("\n");
+	// 	i++;
+	// }
 	pos = projection(data, max);
+	printf("y = %f\n", pos[0][0].y);
 	printfdf(pos, max);
 	// printf("1=%f, %f\n", pos[3][0].x, pos[3][0].y);
 	free(data);

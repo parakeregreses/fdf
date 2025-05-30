@@ -1,12 +1,10 @@
-SRCS = ft_rectangle.c\
-init/ft_initwindow.c\
+SRCS = init/ft_initwindow.c\
 init/ft_image.c\
 drawing/ft_whitepixel.c\
 drawing/ft_colorpixel.c\
 drawing/ft_drawline.c\
 drawing/ft_drawlineclr.c\
 drawing/ft_reversepoints.c\
-ft_drawrectangle.c\
 parsing/ft_parse.c\
 ft_rectangledimension.c\
 ft_createwindowimage.c\
@@ -16,6 +14,7 @@ main.c\
 projection.c\
 free_pos.c\
 printfdf.c\
+define_enlargement.c\
 
 OBJS = $(SRCS:.c=.o)
 

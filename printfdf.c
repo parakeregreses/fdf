@@ -2,23 +2,23 @@
 
 void	printfdf(t_2dclr **pos, t_2d max)
 {
-	t_info	info;
-	int		x;
-	int		y;
-	double	factor;
+	t_info		info;
+	int			x;
+	int			y;
+	t_extremum	extremum;
+	// double	factor2;
 
 	info = ft_createwindowimage();
-	factor = 1;
+	extremum = define_enlargement_and_shift(pos, max);
 	y = 0;
 	printf("letsgo\n");
+	printf("x0 = %f\n", pos[0][0].x);
 	while (y < (int)max.y)
 	{
 		x = 1;
 		while (x < (int)max.x)
 		{
-			// if (pos[x-1][y].clr == pos[x][y].clr)
-			printf("clr = %u\n", (pos[x-1][y]).clr);
-			ft_drawlineclr(info.img, resize(pos[x-1][y], factor), resize(pos[x][y], factor), WINDOWX, 0xffcccc33);
+			ft_drawlineclr(info.img, resize(pos[x-1][y], extremum.factor), resize(pos[x][y], extremum.factor), WINDOWX, extremum, (pos[x-1][y]).clr);
 			x++;
 		}
 		y++;
@@ -29,7 +29,7 @@ void	printfdf(t_2dclr **pos, t_2d max)
 		y = 1;
 		while (y < (int)max.y)
 		{
-			ft_drawlineclr(info.img, resize(pos[x][y-1], factor), resize(pos[x][y], factor), WINDOWX, 0xffcccc33);
+			ft_drawlineclr(info.img, resize(pos[x][y-1], extremum.factor), resize(pos[x][y], extremum.factor), WINDOWX, extremum, (pos[x][y-1]).clr);//;
 			y++;
 		}
 		x++;

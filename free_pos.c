@@ -1,6 +1,6 @@
 #include "fdf.h"
 
-void	free_pos(t_2d **pos, t_2d max)
+void	free_pos(t_2dclr **pos, t_2d max)
 {
 	int	i;
 

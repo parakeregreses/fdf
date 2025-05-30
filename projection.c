@@ -31,14 +31,13 @@ double	posy(t_3d pos0, t_2d max)
 t_2dclr	**fill_pos(t_3d *data, t_2d max, t_2dclr **pos)
 {
 	int	i;
-	int	resize;
 
-	resize = 50;
 	i = 0;
 	while (i < max.x * max.y)
 	{
-		pos[(int)data[i].x/resize][(int)data[i].y/resize].x = posx(data[i]);
-		pos[(int)data[i].x/resize][(int)data[i].y/resize].y = posy(data[i], max);
+		pos[(int)data[i].x][(int)data[i].y].x = posx(data[i]);
+		pos[(int)data[i].x][(int)data[i].y].y = posy(data[i], max);
+		pos[(int)data[i].x][(int)data[i].y].clr = data[i].clr;
 		i++;
 	}
 	return (pos);

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_drawline.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 19:32:35 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/04/22 21:26:18 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/05/30 13:08:33 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
-void	ft_drawline(mlx_image_t *img, t_2d point1, t_2d point2, double length)
+void	ft_drawline(mlx_image_t *img, t_2dclr point1, t_2dclr point2, double length)
 {
 	t_2d			point;
 	double			factor;
