@@ -45,7 +45,7 @@ t_3d	*znormalisation(t_3d *data, t_2d max)
 		i++;
 	}
 	printf("zmax = %f\n", zmax);
-	zmax = 1;
+	// zmax = 1;
 	i = 0;
 	while (i < max.x * max.y)
 	{
