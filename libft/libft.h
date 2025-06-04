@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/14 17:08:14 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/04/30 23:26:33 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/06/04 14:36:00 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,5 +90,6 @@ int		ft_print_udec(unsigned int nb);
 int		ft_print_lowhex(unsigned int nb);
 int		ft_print_uphex(unsigned int nb);
 char	*get_next_line(int fd);
+int		ft_abs(int i);
 
 #endif

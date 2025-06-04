@@ -25,7 +25,7 @@ double	posy(t_3d pos0, t_2d max)
 	double	rad;
 
 	rad = ANGLE * M_PI / 180;
-	return ((sin(rad)) * max.x + sin(rad) * cos(rad) * (pos0.y - pos0.x) - cos(rad) * (pos0.z));
+	return ((sin(rad)) * cos(rad) * (max.x - 1) + sin(rad) * cos(rad) * (pos0.y - pos0.x) - cos(rad) * (pos0.z));
 }
 
 t_2dclr	**fill_pos(t_3d *data, t_2d max, t_2dclr **pos)
@@ -38,6 +38,12 @@ t_2dclr	**fill_pos(t_3d *data, t_2d max, t_2dclr **pos)
 		pos[(int)data[i].x][(int)data[i].y].x = posx(data[i]);
 		pos[(int)data[i].x][(int)data[i].y].y = posy(data[i], max);
 		pos[(int)data[i].x][(int)data[i].y].clr = data[i].clr;
+		// // if ((int)data[i].x == (max.x - 1) && data[i].y == 0)
+		// {
+		// 	printf("x = %f, y = %f, z = %f\n", data[i].x, data[i].y, data[i].z);
+		// 	printf("x = %f, y = %f\n\n", pos[(int)data[i].x][(int)data[i].y].x, pos[(int)data[i].x][(int)data[i].y].y);
+		// 	printf("bingo\n");
+		// }
 		i++;
 	}
 	return (pos);

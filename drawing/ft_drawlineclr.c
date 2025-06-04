@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/22 19:32:35 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/05/30 15:32:20 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/06/04 14:47:54 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,27 @@ void	ft_drawlineclr(mlx_image_t *img, t_2dclr point1, t_2dclr point2, double len
 	point.x = point1.x;
 	point.y = point1.y;
 	factor = (point2.y - point1.y) / (point2.x - point1.x);
-	while (point.x < point2.x)
+	if ((factor) < 1)
 	{
-		point.x = point.x + 1;
-		point.y = point.y + factor;
-		if (0 < point.x && point.x < WINDOWX && 0 < point.y && point.y < WINDOWY)
-			ft_colorpixel(img, point, length, clr);
+			while (point.x < point2.x)
+			{
+				point.x = point.x + 1;
+				point.y = point.y + factor;
+				if (0 < point.x && point.x < WINDOWX && 0 < point.y && point.y < WINDOWY)
+					ft_colorpixel(img, point, length, clr);
+			}
+	}
+	else
+	{
+		point.x = point1.x;
+		point.y = point1.y;
+		factor = 1 / factor;
+		while (point.y < point2.y)
+		{
+			point.y = point.y + 1;
+			point.x = point.x + factor;
+			if (0 < point.x && point.x < WINDOWX && 0 < point.y && point.y < WINDOWY)
+				ft_colorpixel(img, point, length, 0xFFFF00FF);
+		}
 	}
 }
