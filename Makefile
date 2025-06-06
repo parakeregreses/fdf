@@ -1,20 +1,18 @@
 SRCS = init/ft_initwindow.c\
 init/ft_image.c\
-drawing/ft_whitepixel.c\
+parsing/parse_fdf.c\
+data/rectangledimension.c\
+data/extract_data.c\
+projection/projection.c\
+projection/free_pos.c\
+printfdf/createwindowimage.c\
+printfdf/resize.c\
+printfdf/printfdf.c\
+printfdf/define_enlargement.c\
 drawing/ft_colorpixel.c\
-drawing/ft_drawline.c\
 drawing/ft_drawlineclr.c\
 drawing/ft_reversepoints.c\
-parsing/ft_parse.c\
-ft_rectangledimension.c\
-ft_createwindowimage.c\
-resize.c\
-extract_data.c\
 main.c\
-projection.c\
-free_pos.c\
-printfdf.c\
-define_enlargement.c\
 
 OBJS = $(SRCS:.c=.o)
 
@@ -24,7 +22,6 @@ NAME = fdf
 
 LIBRARY = libft/libft.a\
 MLX42/libmlx42.a\
--ldl -lglfw -pthread -lm
 
 MAKELIB = make -C ./libft
 
@@ -36,11 +33,11 @@ ADD =  -ldl -lglfw -pthread -lm
 
 all : $(NAME)
 
-.c.o:
-	$(CC) $(FLAGS) -c $< -o $(<:.c=.o)
+%.o: %.c
+	$(CC) $(FLAGS) -c $< -o $@
 
-$(NAME) : $(LIBRARY) $(OBJS) $(INCLUDE)
-	$(CC) $(FLAGS) $(OBJS) $(LIBRARY) -o $(NAME)
+$(NAME) : $(LIBRARY) $(OBJS)
+	$(CC) $(FLAGS) $(OBJS) $(LIBRARY) $(ADD) -o $(NAME)
 
 $(LIBRARY) :
 	$(MAKELIB)
