@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 13:57:42 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/06/05 12:26:51 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/06/09 22:13:15 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,15 @@ t_extremum	define_enlargement_and_shift(t_2dclr **pos, t_2d max)
 	else
 		extremum.factor = (0.8 * WINDOWY / deltay);
 	extremum.shiftx = (WINDOWX - (xmax * extremum.factor)) / 2;
-	extremum.shifty = (WINDOWY - (deltay) * extremum.factor) / 2;
+	if (ymin > 0)
+		extremum.shifty = (WINDOWY - (deltay) * extremum.factor) / 2;
+	else
+	{
+		extremum.shifty = - (ymin * extremum.factor);
+		printf("%f\n", ymax);
+		ymax = (ymax - ymin) * extremum.factor;
+		printf("%f\n", ymax);
+		extremum.shifty = extremum.shifty + (WINDOWY - ymax) / 2;
+	}
 	return (extremum);
 }

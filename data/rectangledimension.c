@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/21 15:33:56 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/06/06 13:16:49 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/06/09 22:02:27 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,10 @@ t_2d	rectangledimension(char *file)
 
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
+	{
+		ft_printf("map does not exist or you do not have execution rights\n");
 		exit(EXIT_FAILURE);
+	}
 	i = 0;
 	line = get_next_line(fd);
 	rec.x = ft_xdimension(line);
@@ -46,6 +49,7 @@ t_2d	rectangledimension(char *file)
 		line = get_next_line(fd);
 		i++;
 	}
+	close(fd);
 	rec.y = i;
 	return (rec);
 }

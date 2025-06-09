@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 11:40:09 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/06/06 13:47:42 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/06/09 22:14:36 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ t_3d	**colorzdata(char **tab, double x, double y, t_3d **data)
 
 	zdata = ft_firstword(tab[(int)x], ',');
 	(*data)[(int)(x + y)].z = (double)ft_atoi(zdata);
-	(*data)[(int)(x + y)].clr = atoi(ft_strchr(tab[(int)x], ',') + 1);
+	(*data)[(int)(x + y)].clr = ft_atoi(ft_strchr(tab[(int)x], ',') + 1);
 	free(zdata);
 	return (data);
 }
@@ -73,10 +73,11 @@ t_3d	*znormalisation(t_3d *data, t_2d max)
 	return (data);
 }
 
-static t_3d	*ft_free_n_exit(t_3d *data, char *line)
+static t_3d	*ft_free_n_exit(t_3d *data, char *line, int fd)
 {
 	free(data);
 	free(line);
+	close(fd);
 	return (NULL);
 }
 
@@ -97,14 +98,13 @@ t_3d	*extract_data(char *file, t_2d max)
 	y = 0;
 	while (line != NULL)
 	{
-		if (ft_count_words(line, ' ') != max.x)
-			return (ft_free_n_exit(data, line));
 		if (extractdataline(line, y, &data, max) == 0)
-			return (ft_free_n_exit(data, line));
+			return (ft_free_n_exit(data, line, fd));
 		free(line);
 		line = get_next_line(fd);
 		y++;
 	}
-	data = znormalisation(data, max);
+	close(fd);
+	// data = znormalisation(data, max);
 	return (data);
 }
